@@ -61,6 +61,14 @@ bool wClickableLabelPlugin::isContainer() const
 QString wClickableLabelPlugin::domXml() const
 {
     return QLatin1String(R"(<widget class="wClickableLabel" name="clickableLabel">
+    <property name="geometry">
+     <rect>
+      <x>170</x>
+      <y>150</y>
+      <width>54</width>
+      <height>17</height>
+     </rect>
+    </property>
 </widget>)");
 }
 

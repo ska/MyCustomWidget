@@ -61,6 +61,14 @@ bool wClockWidgetPlugin::isContainer() const
 QString wClockWidgetPlugin::domXml() const
 {
     return QLatin1String(R"(<widget class="wClockWidget" name="clockwidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>120</width>
+      <height>120</height>
+     </rect>
+    </property>
 </widget>)");
 }
 

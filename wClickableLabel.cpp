@@ -18,6 +18,17 @@ void wClickableLabel::mousePressEvent(QMouseEvent* event) {
     emit clicked();
 }
 
+Qt::Alignment wClickableLabel::alignment() const
+{
+    return ui->label->alignment();
+}
+
+void wClickableLabel::setAlignment(const Qt::Alignment &newAlignment)
+{
+    ui->label->setAlignment(newAlignment);
+    emit alignmentChanged(newAlignment);
+}
+
 QPixmap wClickableLabel::pixmap() const
 {
     return _pixmap;

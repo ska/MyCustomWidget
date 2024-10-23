@@ -36,6 +36,7 @@ signals:
 
 protected:
     void mousePressEvent(QMouseEvent* event);
+    void resizeEvent( QResizeEvent *event );
 
 private:
     Ui::ClickableLabel *ui;

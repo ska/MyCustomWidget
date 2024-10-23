@@ -14,8 +14,16 @@ wClickableLabel::~wClickableLabel()
     delete ui;
 }
 
-void wClickableLabel::mousePressEvent(QMouseEvent* event) {
+void wClickableLabel::mousePressEvent(QMouseEvent *event)
+{
+    Q_UNUSED(event)
     emit clicked();
+}
+
+void wClickableLabel::resizeEvent( QResizeEvent *event )
+{
+    Q_UNUSED(event)
+    ui->label->setGeometry(0, 0, this->width(), this->height());
 }
 
 Qt::Alignment wClickableLabel::alignment() const

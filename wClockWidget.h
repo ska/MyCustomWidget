@@ -16,10 +16,6 @@ public:
     explicit wClockWidget(QWidget *parent = 0);
     virtual void paintEvent(QPaintEvent *event);
 
-    quint8 getCurrent_index() const;
-    void setCurrent_index(const quint8 newCurrent_index);
-
-
     void setCustom_indexes(const QStringList &newCustom_indexes);
 
 
@@ -50,16 +46,9 @@ public:
     quint32 currentIndex() const;
     void setCurrentIndex(quint32 newCurrentIndex);
 
+    QString currentValue() const;
+
 signals:
-    //void valueChanged(QString value);
-    void bgColorChanged();
-    void needleColorChanged();
-    void fontColorChanged();
-    void circleRadiusChanged();
-    void startAngleChanged();
-    void numberOfStepsChanged();
-    void indexesGapChanged();
-    void startIndexChanged();
     void currentIndexChanged();
 
 protected:
@@ -84,15 +73,19 @@ private:
     QColor  m_needleColor   = "#4F0099";
     QColor  m_fontColor     = Qt::white;
 
-    Q_PROPERTY(QColor   bgColor         READ bgColor        WRITE setBgColor        NOTIFY bgColorChanged           FINAL)
-    Q_PROPERTY(QColor   needleColor     READ needleColor    WRITE setNeedleColor    NOTIFY needleColorChanged       FINAL)
-    Q_PROPERTY(QColor   fontColor       READ fontColor      WRITE setFontColor      NOTIFY fontColorChanged         FINAL)
-    Q_PROPERTY(double   circleRadius    READ circleRadius   WRITE setCircleRadius   NOTIFY circleRadiusChanged      FINAL)
-    Q_PROPERTY(double   startAngle      READ startAngle     WRITE setStartAngle     NOTIFY startAngleChanged        FINAL)
-    Q_PROPERTY(quint32  numberOfSteps   READ numberOfSteps  WRITE setNumberOfSteps  NOTIFY numberOfStepsChanged     FINAL)
-    Q_PROPERTY(quint32  indexesGap      READ indexesGap     WRITE setIndexesGap     NOTIFY indexesGapChanged        FINAL)
-    Q_PROPERTY(quint32  startIndex      READ startIndex     WRITE setStartIndex     NOTIFY startIndexChanged        FINAL)
+    Q_PROPERTY(QColor   bgColor         READ bgColor        WRITE setBgColor        )
+    Q_PROPERTY(QColor   needleColor     READ needleColor    WRITE setNeedleColor    )
+    Q_PROPERTY(QColor   fontColor       READ fontColor      WRITE setFontColor      )
+    Q_PROPERTY(double   circleRadius    READ circleRadius   WRITE setCircleRadius   )
+    Q_PROPERTY(double   startAngle      READ startAngle     WRITE setStartAngle     )
+    Q_PROPERTY(quint32  numberOfSteps   READ numberOfSteps  WRITE setNumberOfSteps  )
+    Q_PROPERTY(quint32  indexesGap      READ indexesGap     WRITE setIndexesGap     )
+    Q_PROPERTY(quint32  startIndex      READ startIndex     WRITE setStartIndex     )
     Q_PROPERTY(quint32 currentIndex     READ currentIndex   WRITE setCurrentIndex   NOTIFY currentIndexChanged      FINAL)
+
+    Q_PROPERTY(QString currentValue     READ currentValue   CONSTANT  FINAL)
+
+
 };
 
 #endif // WCLOCKWIDGET_H

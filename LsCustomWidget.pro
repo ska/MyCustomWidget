@@ -2,8 +2,8 @@ CONFIG      += plugin debug_and_release
 TARGET      = $$qtLibraryTarget(wcollectionplugin)
 TEMPLATE    = lib
 
-HEADERS     = wClickableLabelPlugin.h   wClockWidgetPlugin.h   wcollection.h
-SOURCES     = wClickableLabelPlugin.cpp wClockWidgetPlugin.cpp wcollection.cpp
+HEADERS     = wClickableLabelPlugin.h   wClockWidgetPlugin.h wTimePickerPlugin.h  wcollection.h
+SOURCES     = wClickableLabelPlugin.cpp wClockWidgetPlugin.cpp wTimePickerPlugin.cpp wcollection.cpp
 RESOURCES   = icons.qrc
 LIBS        += -L. 
 
@@ -14,3 +14,4 @@ INSTALLS    += target
 
 include(wClickableLabel.pri)
 include(wClockWidget.pri)
+include(wTimePicker.pri)

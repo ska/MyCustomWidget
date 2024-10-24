@@ -25,7 +25,7 @@ void wClockWidget::paintEvent(QPaintEvent *event)
 
     QRectF rect = QRectF(0, 0, m_circleRadius, m_circleRadius);
 
-    if( (m_currentIndex >= 0) && (m_currentIndex < m_numberOfSteps) )
+    if( m_currentIndex < m_numberOfSteps )
     {
         QPointF c = center_by_index(m_currentIndex);
         rect.moveCenter(c);
@@ -56,7 +56,7 @@ void wClockWidget::mousePressEvent(QMouseEvent *event)
     qint8 i = index_by_click(event->pos());
     if(i >= 0)
     {
-        setCurrent_index(i);
+        setCurrentIndex(i);
     }
 }
 
@@ -94,6 +94,15 @@ void wClockWidget::setCurrentIndex(quint32 newCurrentIndex)
     update();
 
     emit currentIndexChanged();
+}
+
+QString wClockWidget::currentValue() const
+{
+    quint32 j = (m_startIndex + (m_currentIndex * m_indexesGap));
+    if(custom_indexes.length() >= m_numberOfSteps)
+        return( custom_indexes.at(m_currentIndex) );
+    else
+        return (QString("%1").arg(j));
 }
 
 /*

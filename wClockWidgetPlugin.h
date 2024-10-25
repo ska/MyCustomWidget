@@ -1,7 +1,7 @@
 #ifndef WCLOCKWIDGETPLUGIN_H
 #define WCLOCKWIDGETPLUGIN_H
 
-#include <QDesignerCustomWidgetInterface>
+#include <QtUiPlugin/QDesignerCustomWidgetInterface>
 
 class wClockWidgetPlugin : public QObject, public QDesignerCustomWidgetInterface
 {

@@ -1,7 +1,7 @@
 #ifndef WCLICKABLELABELPLUGIN_H
 #define WCLICKABLELABELPLUGIN_H
 
-#include <QDesignerCustomWidgetInterface>
+#include <QtUiPlugin/QDesignerCustomWidgetInterface>
 
 class wClickableLabelPlugin : public QObject, public QDesignerCustomWidgetInterface
 {

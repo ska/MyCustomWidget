@@ -1,7 +1,7 @@
 #ifndef WTIMEPICKERPLUGIN_H
 #define WTIMEPICKERPLUGIN_H
 
-#include <QDesignerCustomWidgetInterface>
+#include <QtUiPlugin/QDesignerCustomWidgetInterface>
 
 class wTimePickerPlugin : public QObject, public QDesignerCustomWidgetInterface
 {

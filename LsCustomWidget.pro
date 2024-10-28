@@ -19,6 +19,9 @@ LIBS        += -L.
 
 QT += designer
 
+#DESTDIR += lib_$$QT_ARCH
+DESTDIR += lib
+
 target.path = $$[QT_INSTALL_PLUGINS]/designer
 INSTALLS    += target
 

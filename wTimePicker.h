@@ -17,7 +17,6 @@ class wTimePicker : public QWidget
 
 public:
     explicit wTimePicker(QWidget *parent = nullptr);
-    //explicit wTimePicker(const quint8 tensOfMins, QWidget *parent = nullptr);
     ~wTimePicker();
 
     quint32 getTensOfMins() const;
@@ -25,6 +24,8 @@ public:
 
     QTime getTime() const;
     void setTime(const QTime &newTime);
+    void showHours();
+    void showMins();
 
 signals:
 

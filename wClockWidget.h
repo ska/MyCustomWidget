@@ -47,6 +47,8 @@ public:
     void setCurrentIndex(quint32 newCurrentIndex);
 
     QString currentValue() const;
+    void setValue(QString val);
+    void setValue(quint32 value);
 
 signals:
     void currentIndexChanged();

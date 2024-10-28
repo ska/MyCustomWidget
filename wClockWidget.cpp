@@ -105,6 +105,17 @@ QString wClockWidget::currentValue() const
         return (QString("%1").arg(j));
 }
 
+void wClockWidget::setValue(QString val)
+{
+    quint32 value = val.toInt();
+    setValue(value);
+}
+
+void wClockWidget::setValue(quint32 value)
+{
+    setCurrentIndex( (quint32) (value/m_indexesGap)-m_startIndex);
+}
+
 /*
 void wClockWidget::setCurrent_index(const quint8 newCurrent_index)
 {
